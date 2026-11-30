@@ -2,7 +2,10 @@ theme = "gruvbox-dark"
 ignore_whitespace = true
 diff_view = "side-by-side"
 
+# The first entry is the default type for a new comment. Listing "none" first makes comments
+# untyped by default; Tab cycles to the typed ones.
 comment_types = [
+  { id = "none" },
   { id = "issue", definition = "problems to fix" },
   { id = "suggestion", definition = "possible improvements" },
   { id = "note", label = "question", definition = "ask for clarification" },
