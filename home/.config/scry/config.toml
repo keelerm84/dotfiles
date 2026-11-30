@@ -1,5 +1,9 @@
 # scry configuration. See `scry config show` for the merged result.
 
+# Machine-specific settings (remote runtimes like termag, local prompts) live in
+# local.toml next to this file, which isn't in dotfiles. It's skipped when missing.
+include = ["~/.config/scry/local.toml"]
+
 [tmux]
 # Status-line segment, styled to match the gruvbox powerline theme in ~/.tmux.conf.
 # It's printed inside the date/time section (bg colour237), so it uses the same
