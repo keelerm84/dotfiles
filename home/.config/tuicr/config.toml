@@ -1,3 +1,9 @@
 theme = "gruvbox-dark"
 ignore_whitespace = true
 diff_view = "side-by-side"
+
+comment_types = [
+  { id = "issue", definition = "problems to fix" },
+  { id = "suggestion", definition = "possible improvements" },
+  { id = "note", label = "question", definition = "ask for clarification" },
+]
