@@ -55,15 +55,12 @@ tmux select-window -t "$win"
 
 - `-t "$me:"` is mandatory. Without a target, `new-window` uses the most recently active session,
   which is whatever session the user touched last, not mine. Hit 2026-10-01: the window landed in
-  another agent-deck session and the user could not find it. `$TMUX_PANE` names my own pane, so
+  another session and the user could not find it. `$TMUX_PANE` names my own pane, so
   `display-message -t "$TMUX_PANE"` resolves my session, not the user's.
 - **Check `$TMUX_PANE` is set in the same call, every time.** It can disappear mid-session: after a
   session fork, my Bash ran under a detached parent with `$TMUX` and `$TMUX_PANE` unset. Then
   `-t ""` resolves to the user's active session, and the window lands in the wrong place again (hit
-  2026-10-02). If it is unset, use the sections below instead. For an agent-deck session,
-  `agent-deck list --json` maps the session title to its tmux session (`agentdeck_<title>_<id>`);
-  match the title the user knows, not `$AGENTDECK_INSTANCE_ID`, which can name a different session
-  after a fork.
+  2026-10-02). If it is unset, use the sections below instead.
 - `-d` keeps the new window from stealing focus while it is being created, then `select-window`
   hands the user the review deliberately. No size arithmetic is needed, which also sidesteps the
   `split-window -p <percent>` "size missing" error that hits every TTY-less call I make.
