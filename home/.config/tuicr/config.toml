@@ -1,6 +1,7 @@
 theme = "gruvbox-dark"
 ignore_whitespace = true
 diff_view = "side-by-side"
+wrap = true
 
 # The first entry is the default type for a new comment. Listing "none" first makes comments
 # untyped by default; Tab cycles to the typed ones.
