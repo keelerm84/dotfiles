@@ -11,6 +11,17 @@ floating_modifier $mod
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
+# Font rendering for GTK/pgtk apps (Emacs reads these): subpixel
+# antialiasing, slight hinting, RGB panel order.
+exec_always {
+    gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
+    gsettings set org.gnome.desktop.interface font-hinting 'slight'
+    gsettings set org.gnome.desktop.interface font-rgba-order 'rgb'
+}
+
+# Subpixel order for native Wayland clients.
+output * subpixel rgb
+
 # Idle configuration
 exec swayidle -w \
     timeout 300 'swaylock -f' \
