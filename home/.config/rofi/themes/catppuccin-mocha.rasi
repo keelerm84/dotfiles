@@ -1,0 +1,127 @@
+/* Catppuccin Mocha for rofi 2.x.
+ * Layout: mode tabs as pills, a rounded search field, then the results. */
+
+* {
+    base:     #1e1e2e;
+    mantle:   #181825;
+    crust:    #11111b;
+    surface0: #313244;
+    surface1: #45475a;
+    overlay0: #6c7086;
+    subtext0: #a6adc8;
+    text:     #cdd6f4;
+    accent:   #89b4fa;
+    red:      #f38ba8;
+    green:    #a6e3a1;
+
+    background-color: transparent;
+    text-color:       @text;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            680px;
+    padding:          14px;
+    border:           2px;
+    border-radius:    14px;
+    border-color:     @accent;
+    background-color: @base;
+}
+
+mainbox {
+    spacing:  10px;
+    children: [ mode-switcher, inputbar, message, listview ];
+}
+
+/* Mode tabs */
+mode-switcher {
+    spacing: 6px;
+}
+button {
+    padding:       5px 12px;
+    border-radius: 8px;
+    text-color:    @subtext0;
+}
+button selected {
+    background-color: @accent;
+    text-color:       @crust;
+}
+
+/* Search field */
+inputbar {
+    padding:          9px 12px;
+    spacing:          10px;
+    border-radius:    10px;
+    background-color: @mantle;
+    children:         [ textbox-prompt-colon, entry, case-indicator ];
+}
+textbox-prompt-colon {
+    expand:     false;
+    str:        "❯";
+    text-color: @accent;
+}
+entry {
+    placeholder:       "Search";
+    placeholder-color: @overlay0;
+    cursor-color:      @accent;
+}
+case-indicator {
+    text-color: @overlay0;
+}
+
+message {
+    padding:          8px 12px;
+    border-radius:    10px;
+    background-color: @surface0;
+}
+textbox {
+    text-color: @text;
+}
+
+/* Results */
+listview {
+    lines:        8;
+    columns:      1;
+    spacing:      2px;
+    fixed-height: true;
+    dynamic:      true;
+    scrollbar:    false;
+}
+element {
+    padding:       7px 10px;
+    spacing:       12px;
+    border-radius: 9px;
+}
+element normal.normal,
+element alternate.normal {
+    text-color: @text;
+}
+element normal.urgent,
+element alternate.urgent {
+    text-color: @red;
+}
+element normal.active,
+element alternate.active {
+    text-color: @green;
+}
+element selected.normal {
+    background-color: @surface0;
+    text-color:       @accent;
+}
+element selected.urgent {
+    background-color: @red;
+    text-color:       @crust;
+}
+element selected.active {
+    background-color: @surface0;
+    text-color:       @green;
+}
+element-icon {
+    size:       26px;
+    text-color: inherit;
+}
+element-text {
+    text-color:     inherit;
+    vertical-align: 0.5;
+}
