@@ -46,13 +46,10 @@
         },
         "temperature": {
             "format": "{temperatureF}°F {icon}",
-            "hwmon-path": [
-                "/sys/class/hwmon/hwmon2/temp1_input",
-                "/sys/class/hwmon/hwmon2/temp2_input",
-                "/sys/class/hwmon/hwmon2/temp3_input",
-                "/sys/class/hwmon/hwmon2/temp4_input",
-                "/sys/class/hwmon/hwmon2/temp5_input"
-            ],
+            // k10temp on the first CPU die, by its fixed PCI path: hwmonN numbers can
+            // change between boots.
+            "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+            "input-filename": "temp1_input",
             "tooltip": true,
             "tooltip-format": "Actual temperature: {temperatureF}°F\nCritical if > 175°F",
             "format-icons": [
