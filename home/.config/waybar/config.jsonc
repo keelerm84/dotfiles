@@ -47,11 +47,12 @@
         "temperature": {
             "format": "{temperatureF}°F {icon}",
             // k10temp on the first CPU die, by its fixed PCI path: hwmonN numbers can
-            // change between boots.
+            // change between boots. temp2 is Tdie, the real die temperature; temp1
+            // (Tctl) reads 27°C higher on Threadripper because of a fan-control offset.
             "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
-            "input-filename": "temp1_input",
+            "input-filename": "temp2_input",
             "tooltip": true,
-            "tooltip-format": "Actual temperature: {temperatureF}°F\nCritical if > 175°F",
+            "tooltip-format": "CPU die (Tdie): {temperatureC}°C / {temperatureF}°F",
             "format-icons": [
                 ""
             ]
