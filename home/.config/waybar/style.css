@@ -174,7 +174,19 @@ window#waybar.hidden {
   min-width: 50px;
 }
 
-#pulseaudio-slider slider {}
+/* Pin Adwaita-light slider colors so the system dark theme doesn't restyle them */
+#pulseaudio-slider trough {
+  background-color: #DEDDDA;
+}
+
+#pulseaudio-slider highlight {
+  background-color: #3584E4;
+}
+
+#pulseaudio-slider slider {
+  background-color: #FCFBFB;
+  background-image: none;
+}
 
 
 #network {
