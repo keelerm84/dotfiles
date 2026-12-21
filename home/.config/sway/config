@@ -226,4 +226,7 @@ input type:keyboard {
   # Capslock key should work as escape key
   # See /usr/share/X11/xkb/rules/xorg.lst for options
   xkb_options ctrl:nocaps
+  # Key repeat: 500 ms delay, 25 repeats/s (formerly xset r rate 500 25).
+  repeat_delay 500
+  repeat_rate 25
 }
