@@ -70,11 +70,10 @@ no_focus [app_id="zoom" title="annotate_toolbar"]
 
 for_window [app_id="google-chrome" title=".*Google Calendar.*"] floating enable
 
-for_window [class="^.*"] border pixel 5
-for_window [app_id="^.*"] border pixel 5
 for_window [class="^jetbrains-.+"][window_type=dialog] focus
 
-default_border pixel 5
+default_border pixel 2
+default_floating_border pixel 2
 
 # Color scheme (border, background, text, indicator, child_border)
 client.focused          #96CDFB #96CDFB #161320 #96CDFB   #96CDFB
