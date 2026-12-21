@@ -75,14 +75,14 @@ for_window [class="^jetbrains-.+"][window_type=dialog] focus
 default_border pixel 2
 default_floating_border pixel 2
 
-# Color scheme (border, background, text, indicator, child_border)
-client.focused          #96CDFB #96CDFB #161320 #96CDFB   #96CDFB
-client.focused_inactive #3c3836 #504945 #a89984 #504945   #504945
-client.unfocused        #1d2021 #282828 #928374 #282828   #282828
-client.urgent           #F5C2E7 #F5C2E7 #161320 #F5C2E7   #F5C2E7
-client.placeholder      #1d2021 #32302f #ebdbb2 #1d2021   #32302f
-
-client.background       #ffffff
+# Colours: Catppuccin Mocha, blue accent to match rofi.
+# (border, background, text, indicator, child_border)
+client.focused          #89b4fa #1e1e2e #cdd6f4 #f5e0dc #89b4fa
+client.focused_inactive #45475a #1e1e2e #cdd6f4 #45475a #45475a
+client.unfocused        #313244 #1e1e2e #a6adc8 #313244 #313244
+client.urgent           #fab387 #1e1e2e #fab387 #fab387 #fab387
+client.placeholder      #313244 #1e1e2e #cdd6f4 #313244 #313244
+client.background       #1e1e2e
 
 # Mark workspaces as urgent when windows open on inactive workspaces
 focus_on_window_activation urgent
