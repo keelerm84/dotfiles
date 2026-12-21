@@ -1,5 +1,5 @@
 configuration {
-    font: "JetBrains Mono Medium 18";
+    font: "JetBrainsMono Nerd Font Medium 13";
     terminal: "kitty";
     ssh-command: "{terminal} -- kitty +kitten {ssh-client} {host}";
     disable-history: true;
