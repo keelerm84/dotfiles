@@ -13,6 +13,11 @@ configuration {
     kb-row-select: "Tab";
     kb-element-next: "";
     show-icons: true;
+    display-window: "windows";
+    display-drun: "apps";
+    display-ssh: "ssh";
+    display-filebrowser: "files";
+    display-emoji: "emoji";
 }
 
 /* Colours and layout live in themes/; switch palettes by changing this line. */
