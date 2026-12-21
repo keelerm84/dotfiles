@@ -17,6 +17,9 @@ exec_always {
     gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
     gsettings set org.gnome.desktop.interface font-hinting 'slight'
     gsettings set org.gnome.desktop.interface font-rgba-order 'rgb'
+    # Dark mode: libadwaita and GTK4 apps follow color-scheme through the
+    # settings portal; GTK3 apps also read prefer-dark from gtk-3.0/settings.ini.
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 }
 
 # Subpixel order for native Wayland clients.
