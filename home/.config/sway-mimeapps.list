@@ -1,0 +1,8 @@
+# Default apps for sway sessions. Read before ~/.config/mimeapps.list, which
+# apps rewrite freely; nothing writes to this file, so it is safe to track.
+[Default Applications]
+application/pdf=org.gnome.Evince.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
