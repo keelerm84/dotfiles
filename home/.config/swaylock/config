@@ -2,7 +2,7 @@ ignore-empty-password
 show-failed-attempts
 image=~/.config/sway/bg.jpg
 color=1e1e2e
-font=Fira Mono Medium for Powerline
+font=JetBrainsMono Nerd Font
 indicator-radius=100
 indicator-thickness=10
 
