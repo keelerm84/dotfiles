@@ -2,7 +2,6 @@
     ui = auto
 [core]
     filemode = false
-    excludesfile = ~/.gitignore
 [include]
     path = ~/.gitconfig.local
 [push]

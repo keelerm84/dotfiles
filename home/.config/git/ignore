@@ -9,4 +9,4 @@ bower_components
 *.DotSettings.user
 **/.claude/settings.local.json
 **/__pycache__/
-.claude
+**/.claude/worktrees/
