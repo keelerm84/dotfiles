@@ -193,6 +193,9 @@ bindsym $mod+Print exec grim -g "$(slurp)" - | wl-copy
 # Save screenshot to file
 bindsym $mod+Shift+Print exec grim -g "$(slurp)" "/home/keelerm/Pictures/screenshots/$(date +%Y-%m-%d-%H%M%S).png"
 
+# Screenshot menu: region, window or whole screen, to clipboard, file or swappy.
+bindsym Print exec ~/.config/rofi/scripts/screenshot.sh
+
 # Lock screen manually
 bindsym $mod+Ctrl+l exec swaylock -f
 
