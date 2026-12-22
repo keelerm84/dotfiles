@@ -87,6 +87,10 @@ client.urgent           #fab387 #fab387 #1e1e2e #fab387 #fab387
 client.placeholder      #313244 #1e1e2e #cdd6f4 #313244 #313244
 client.background       #1e1e2e
 
+# Taller title bars with no outline around them.
+titlebar_border_thickness 0
+titlebar_padding 10 4
+
 # Mark workspaces as urgent when windows open on inactive workspaces
 focus_on_window_activation urgent
 
