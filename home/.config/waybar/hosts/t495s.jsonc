@@ -1,0 +1,9 @@
+// ThinkPad T495s. Link as ~/.config/waybar/host.jsonc.
+{
+    "temperature": {
+        // k10temp by its fixed PCI path. Raven Ridge only exposes temp1 (Tctl),
+        // which has no offset on this chip.
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input"
+    }
+}
