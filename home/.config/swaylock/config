@@ -5,3 +5,41 @@ color=1e1e2e
 font=Fira Mono Medium for Powerline
 indicator-radius=100
 indicator-thickness=10
+
+# Catppuccin Mocha ring: blue idle, green keypress, mauve while
+# verifying, red on a wrong password, peach with Caps Lock on.
+indicator-caps-lock
+separator-color=00000000
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+line-caps-lock-color=00000000
+
+inside-color=1e1e2ecc
+ring-color=89b4fa
+text-color=cdd6f4
+key-hl-color=a6e3a1
+bs-hl-color=f5e0dc
+
+inside-clear-color=1e1e2ecc
+ring-clear-color=f5e0dc
+text-clear-color=cdd6f4
+
+inside-ver-color=1e1e2ecc
+ring-ver-color=cba6f7
+text-ver-color=cdd6f4
+
+inside-wrong-color=1e1e2ecc
+ring-wrong-color=f38ba8
+text-wrong-color=f38ba8
+
+inside-caps-lock-color=1e1e2ecc
+ring-caps-lock-color=fab387
+text-caps-lock-color=fab387
+caps-lock-key-hl-color=a6e3a1
+caps-lock-bs-hl-color=f5e0dc
+
+layout-bg-color=00000000
+layout-border-color=00000000
+layout-text-color=cdd6f4
