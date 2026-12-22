@@ -35,9 +35,6 @@ exec swayidle -w \
 
 exec swaync
 
-# Prefer dark theme; xdg-desktop-portal-gtk exposes this to Firefox, Electron and libadwaita apps
-exec gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-
 # start a terminal
 bindsym $mod+Return exec kitty
 bindsym $mod+n exec nautilus $HOME/Downloads
