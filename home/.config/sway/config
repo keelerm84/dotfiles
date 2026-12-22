@@ -51,6 +51,8 @@ bindsym $mod+Shift+q kill
 bindsym $mod+p exec "rofi -modi window,drun,ssh,filebrowser,emoji -show drun"
 bindsym $mod+Shift+p exec rofi -show window
 bindsym $mod+Shift+f exec rofi -show filebrowser
+# Calculator (rofi-calc): answers as you type, Enter copies the result.
+bindsym $mod+c exec rofi -show calc -modi calc -no-show-icons -no-show-match -no-sort -calc-command "echo -n '{result}' | wl-copy"
 
 gaps inner 10
 gaps outer 10
@@ -190,6 +192,9 @@ bindsym $mod+Shift+e exec "swaynag -t warning -m 'You pressed the exit shortcut.
 bindsym $mod+Print exec grim -g "$(slurp)" - | wl-copy
 # Save screenshot to file
 bindsym $mod+Shift+Print exec grim -g "$(slurp)" "/home/keelerm/Pictures/screenshots/$(date +%Y-%m-%d-%H%M%S).png"
+
+# Screenshot menu: region, window or whole screen, to clipboard, file or swappy.
+bindsym Print exec ~/.config/rofi/scripts/screenshot.sh
 
 # Lock screen manually
 bindsym $mod+Ctrl+l exec swaylock -f
