@@ -35,6 +35,10 @@ exec swayidle -w \
 
 exec swaync
 
+# Polkit authentication agent: shows the password dialog when a GUI app
+# (GNOME Disks, blueman, NetworkManager) asks for admin rights.
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+
 # start a terminal
 bindsym $mod+Return exec kitty
 bindsym $mod+n exec nautilus $HOME/Downloads
