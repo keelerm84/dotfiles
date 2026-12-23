@@ -24,6 +24,7 @@ window#waybar.hidden {
 #idle_inhibitor,
 #pulseaudio,
 #pulseaudio-slider,
+#battery,
 #network,
 #language {
   color: #161320;
@@ -188,6 +189,18 @@ window#waybar.hidden {
   background-image: none;
 }
 
+
+#battery {
+  background: #ABE9B3;
+}
+
+#battery.warning:not(.charging) {
+  background: #FAE3B0;
+}
+
+#battery.critical:not(.charging) {
+  background: #F28FAD;
+}
 
 #network {
   background: #CBA6F7;
