@@ -5,7 +5,7 @@
 include = ["~/.config/scry/local.toml"]
 
 [tmux]
-# Status-line segment, styled to match the gruvbox powerline theme in ~/.tmux.conf.
-# It's printed inside the date/time section (bg colour237), so it uses the same
-# grey text and thin chevron separators as the date and time.
-status_format = " #[fg=yellow]●#[fg=colour246] {waiting} #[fg=green]●#[fg=colour246] {working} \uE0B3"
+# Status-line segment, styled to match the Catppuccin Mocha bar in ~/.tmux.conf.
+# It's printed inside the date/time section (bg #313244), so it uses the same
+# subtext colour and thin chevron separators as the date and time.
+status_format = " #[fg=#f9e2af]●#[fg=#a6adc8] {waiting} #[fg=#a6e3a1]●#[fg=#a6adc8] {working} \uE0B3"

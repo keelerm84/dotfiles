@@ -1,9 +1,9 @@
 # Starship prompt: only settings that differ from starship's defaults.
 # See all defaults with `starship print-config --default`.
 
-# Don't scan directories for project files at all, and give up on slow
-# version commands after 100 ms, so the prompt stays fast in big repos.
-scan_timeout = 0
+# Give up on slow version commands after 100 ms, so the prompt stays fast in
+# big repos. (scan_timeout = 0 doesn't disable the directory scan; it makes it
+# time out and warn on every cold start.)
 command_timeout = 100
 
 [aws]

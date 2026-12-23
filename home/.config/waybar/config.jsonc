@@ -7,6 +7,12 @@
         "exclusive": true,
         "passthrough": false,
         "gtk-layer-shell": true,
+        // Machine-specific settings live in local.jsonc next to this file, which
+        // isn't in dotfiles. It's skipped when missing. Values set here win over
+        // included ones, so keep those keys out of this file.
+        "include": [
+            "~/.config/waybar/local.jsonc"
+        ],
         /* === Modules Order === */
         "modules-left": [
             "custom/archicon",
@@ -20,6 +26,7 @@
             "idle_inhibitor",
             "pulseaudio/slider",
             "pulseaudio",
+            "battery",
             "network",
             "custom/notifications"
         ],
@@ -32,7 +39,7 @@
         "cpu": {
             "format": "{usage}% ",
             "tooltip": true,
-            "tooltip-format": "CPU Usage: {usage}%\nCores: {cores}"
+            "tooltip-format": "CPU Usage: {usage}%\nLoad: {load1} {load5} {load15}"
         },
         "memory": {
             "format": "{}% 󰍛",
@@ -46,13 +53,16 @@
         },
         "temperature": {
             "format": "{temperatureF}°F {icon}",
-            // k10temp on the first CPU die, by its fixed PCI path: hwmonN numbers can
-            // change between boots. temp2 is Tdie, the real die temperature; temp1
-            // (Tctl) reads 27°C higher on Threadripper because of a fan-control offset.
-            "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
-            "input-filename": "temp2_input",
+            // The sensor itself comes from local.jsonc, e.g. for k10temp by its fixed
+            // PCI path (hwmonN numbers change between boots):
+            //   "temperature": {
+            //       "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+            //       "input-filename": "temp2_input"
+            //   }
+            // Use temp2 (Tdie) where it exists: temp1 (Tctl) reads 27°C high on
+            // Threadripper. Raven Ridge has only temp1, which has no offset.
             "tooltip": true,
-            "tooltip-format": "CPU die (Tdie): {temperatureC}°C / {temperatureF}°F",
+            "tooltip-format": "CPU: {temperatureC}°C / {temperatureF}°F",
             "format-icons": [
                 ""
             ]
@@ -80,6 +90,18 @@
                     ""
                 ]
             }
+        },
+        // Hidden on machines without a battery.
+        "battery": {
+            "format": "{capacity}% {icon}",
+            "format-charging": "{capacity}% 󰂄",
+            "format-plugged": "{capacity}% ",
+            "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+            "states": {
+                "warning": 25,
+                "critical": 10
+            },
+            "tooltip-format": "{timeTo}, {power:.1f} W"
         },
         "network": {
             "format": "{ifname}",

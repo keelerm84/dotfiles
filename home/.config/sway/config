@@ -11,6 +11,10 @@ floating_modifier $mod
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
+# Catppuccin Mocha cursors for sway itself and the apps it starts (it also
+# exports XCURSOR_THEME/XCURSOR_SIZE); GTK apps get them from gsettings below.
+seat seat0 xcursor_theme catppuccin-mocha-dark-cursors 24
+
 # Font rendering for GTK/pgtk apps (Emacs reads these): subpixel
 # antialiasing, slight hinting, RGB panel order.
 exec_always {
@@ -21,6 +25,10 @@ exec_always {
     # settings portal; GTK3 apps also read prefer-dark from gtk-3.0/settings.ini.
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
     gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11'
+    # Papirus-Dark icons (GTK apps, Files, notifications; rofi via config.rasi).
+    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface cursor-theme 'catppuccin-mocha-dark-cursors'
+    gsettings set org.gnome.desktop.interface cursor-size 24
 }
 
 # Subpixel order for native Wayland clients.
@@ -195,6 +203,16 @@ bindsym $mod+Shift+Print exec grim -g "$(slurp)" "/home/keelerm/Pictures/screens
 
 # Screenshot menu: region, window or whole screen, to clipboard, file or swappy.
 bindsym Print exec ~/.config/rofi/scripts/screenshot.sh
+
+# Media keys: volume and microphone through pactl (PulseAudio or
+# pipewire-pulse), screen brightness through brightnessctl. --locked keeps
+# them working on the lock screen; keys a keyboard lacks are simply unused.
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
 # Lock screen manually
 bindsym $mod+Ctrl+l exec swaylock -f
