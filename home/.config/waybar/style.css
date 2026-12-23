@@ -7,7 +7,7 @@
 }
 
 window#waybar {
-  background: rgba(34, 36, 54, 0.6);
+  background: rgba(30, 30, 46, 0.6);
 }
 
 window#waybar.hidden {
@@ -27,7 +27,7 @@ window#waybar.hidden {
 #battery,
 #network,
 #language {
-  color: #161320;
+  color: #11111b;
   margin-top: 6px;
   margin-bottom: 6px;
   padding-left: 10px;
@@ -56,42 +56,42 @@ window#waybar.hidden {
 /* Modules left */
 #custom-archicon {
   font-size: 20px;
-  color: #89B4FA;
-  background: #161320;
+  color: #89b4fa;
+  background: #11111b;
   padding-right: 17px;
 }
 
 #clock {
-  color: #96CDFB;
+  color: #89b4fa;
   background: transparent;
 }
 
 #cpu {
-  background: #96CDFB;
+  background: #89b4fa;
 }
 
 #memory {
-  background: #DDB6F2;
+  background: #cba6f7;
 }
 
 #disk {
-  background: #F5C2E7;
+  background: #f5c2e7;
 }
 
 #temperature {
-  background: #F8BD96;
+  background: #fab387;
 }
 
 /* Modules center */
 #workspaces {
-  background: rgba(34, 36, 54, 0.6);
+  background: rgba(30, 30, 46, 0.6);
   border-radius: 10px;
   margin: 6px 5px;
   padding: 0px 6px;
 }
 
 #workspaces button {
-  color: #d0d0d0;
+  color: #cdd6f4;
   background: rgba(69, 71, 90, 0.8);
   padding: 6px 10px;
   margin: 2px;
@@ -111,28 +111,28 @@ window#waybar.hidden {
   transition: none;
   /* Disable predefined animations */
 
-  background: rgba(85, 87, 110, 0.9);
-  color: #f0f0f0;
+  background: rgba(88, 91, 112, 0.9);
+  color: #cdd6f4;
 }
 
 #workspaces button.occupied {
   background: rgba(69, 71, 90, 0.8);
-  color: #d0d0d0;
+  color: #cdd6f4;
 }
 
 #workspaces button.visible {
   background: rgba(69, 71, 90, 0.8);
-  color: #96CDFB;
+  color: #89b4fa;
 }
 
 #workspaces button.focused {
-  background: #96CDFB;
-  color: #161320;
+  background: #89b4fa;
+  color: #11111b;
 }
 
 #workspaces button.urgent {
-  background: #F5C2E7;
-  color: #161320;
+  background: #f5c2e7;
+  color: #11111b;
 }
 
 /* Modules right */
@@ -151,27 +151,27 @@ window#waybar.hidden {
 }
 
 #taskbar button.active {
-  background: rgba(85, 87, 110, 0.7);
+  background: rgba(88, 91, 112, 0.7);
 }
 
 #taskbar button:hover {
-  background: rgba(85, 87, 110, 0.6);
+  background: rgba(88, 91, 112, 0.6);
 }
 
 #idle_inhibitor {
-  background: #B5E8E0;
+  background: #94e2d5;
   padding-right: 15px;
 }
 
 #pulseaudio {
   min-width: 55px;
-  color: #1A1826;
-  background: #F5E0DC;
+  color: #11111b;
+  background: #f5e0dc;
 }
 
 #pulseaudio-slider {
-  color: #1A1826;
-  background: #E8A2AF;
+  color: #11111b;
+  background: #eba0ac;
   min-width: 50px;
 }
 
@@ -191,32 +191,32 @@ window#waybar.hidden {
 
 
 #battery {
-  background: #ABE9B3;
+  background: #a6e3a1;
 }
 
 #battery.warning:not(.charging) {
-  background: #FAE3B0;
+  background: #f9e2af;
 }
 
 #battery.critical:not(.charging) {
-  background: #F28FAD;
+  background: #f38ba8;
 }
 
 #network {
-  background: #CBA6F7;
+  background: #cba6f7;
   padding-right: 15px;
 }
 
 /* === Optional animation === */
 @keyframes blink {
   to {
-    background-color: #BF616A;
-    color: #B5E8E0;
+    background-color: #f38ba8;
+    color: #94e2d5;
   }
 }
 
 #custom-notifications {
-  color: #be7cfc;
+  color: #cba6f7;
   font-size: 20px;
   /* transition: background 0.2s; */
   /* padding: 0px 15px; */
