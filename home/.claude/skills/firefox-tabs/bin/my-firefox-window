@@ -55,16 +55,20 @@ def ancestry(pid):
 
 
 def sway(*args):
+    # The inherited SWAYSOCK is routinely stale: it names a sway session that is gone. A dead
+    # sway can leave its socket file behind, so the file existing proves nothing. Only the
+    # socket whose pid matches a running sway is live.
+    try:
+        pids = subprocess.run(["pgrep", "-x", "sway"], capture_output=True, text=True,
+                              check=True).stdout.split()
+    except subprocess.CalledProcessError:
+        pids = []
+    if not pids:
+        die("sway is not running (pgrep -x sway found nothing)")
     sock = os.environ.get("SWAYSOCK", "")
-    if not os.path.exists(sock):
-        # The inherited SWAYSOCK is routinely stale: it names a sway session that is gone.
-        # Only the socket whose pid matches the running sway is live.
-        try:
-            pid = subprocess.run(["pgrep", "-x", "sway"], capture_output=True, text=True,
-                                 check=True).stdout.split()[0]
-        except (subprocess.CalledProcessError, IndexError):
-            die("sway is not running (pgrep -x sway found nothing)")
-        sock = f"/run/user/{os.getuid()}/sway-ipc.{os.getuid()}.{pid}.sock"
+    sock_pid = sock.rsplit(".", 2)[-2] if sock.endswith(".sock") else ""
+    if sock_pid not in pids or not os.path.exists(sock):
+        sock = f"/run/user/{os.getuid()}/sway-ipc.{os.getuid()}.{pids[0]}.sock"
         if not os.path.exists(sock):
             die(f"no live sway ipc socket at {sock}")
         os.environ["SWAYSOCK"] = sock

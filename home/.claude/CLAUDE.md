@@ -85,6 +85,7 @@ Proactively (without being asked), do each of these. None of them opens a browse
 
 - **Pull request** -- **do not open a tab for PRs** (2026-11-12; the tabs cost too much memory).
 - **Local review** -- when code is done but **not pushed because I want to review it first**, start a `tuicr` review in the same turn. Never ask *whether* to review, and never ask which tool: `tuicr` is the only local reviewer. Launch it in its own tmux window (never a split) and read my comments back with the `tuicr review` JSON CLI. Recipes, the no-tmux fallback (hand me a one-liner to run, then read the comments from the CLI), and the pitfalls are in the `tuicr` skill. It has no web UI, so there is **no tab** to open and nothing to add to the work's tab group.
+  - **Annotate the tricky parts before handing it over** (2026-12-02). Right after launching, add untyped `--username Claude` comments on the parts of the change the diff alone does not explain (why a lock or ordering matters, why a test uses a fake clock or seam, which spec section or ticket drove a branch), then tell me the review is ready. Explain the code; do not review it, and add nothing if nothing is tricky. The recipe is in the `tuicr` skill's "Writing comments" section.
 - **Local artifacts** -- if we have a `plan.md` or similar working artifact (e.g. multi-agent review results) for me to read, open it with `tuicr --file <path>` in its own tmux window (recipe in the `tuicr` skill) and read my comments back with `tuicr review comments`. tuicr lets me comment on specific lines of the plan. Do not serve it with `gh gfm-preview` or any other markdown previewer (2026-11-12).
 - **scry work item** -- when the session runs under scry, record the work on its work item as it
   happens (see "Sessions (scry)"): link each PR, and capture follow-ups as todos rather than
@@ -115,5 +116,5 @@ unmerged, say so and stop rather than deleting its branch.
 3. Close the work's tabs: `fftabs close <ids...>` (the ids from step 2). The now-empty group disappears on its own.
 4. If we have finished a Jira ticket, transition it to its done state. `MEMORY.md` has the transition ids.
 5. If the session runs under scry, close it last, after reporting the cleanup: `scry close` ends this
-   session and kills its tmux session. When the whole work item is done, `scry finish <work-item>`
+   session and kills its tmux session. When the whole work item is done, `scry close <work-item>`
    closes it instead, with a summary.

@@ -90,8 +90,8 @@ fftabs restore <sessionId>              # restore a closed session
   | `ambiguous workspace=<name> candidates=<ids>` | 4 | Ask which one — do not guess |
   | `error: <reason>` | 1 | Fix the cause or ask |
 
-  **Any non-zero exit means stop. Never fall back to a bare `fftabs open`** — that is the
-  failure this whole rule exists to prevent, and it has happened repeatedly.
+  **Never fall back to a bare `fftabs open` on a non-zero exit** — that is the failure this
+  whole rule exists to prevent, and it has happened repeatedly. Do what the table says instead.
 
   What the script does, and why it is a script rather than steps you follow: it derives the
   workspace from **the calling process's own ancestry** (`/proc/<pid>/stat` up to the terminal
