@@ -7,11 +7,11 @@
         "exclusive": true,
         "passthrough": false,
         "gtk-layer-shell": true,
-        // Per-machine settings (the temperature sensor) live in host.jsonc, a
-        // symlink to one of hosts/*.jsonc that each machine creates for itself.
-        // Values set here win over included ones, so keep those keys out of this file.
+        // Machine-specific settings live in local.jsonc next to this file, which
+        // isn't in dotfiles. It's skipped when missing. Values set here win over
+        // included ones, so keep those keys out of this file.
         "include": [
-            "~/.config/waybar/host.jsonc"
+            "~/.config/waybar/local.jsonc"
         ],
         /* === Modules Order === */
         "modules-left": [
@@ -53,7 +53,14 @@
         },
         "temperature": {
             "format": "{temperatureF}°F {icon}",
-            // The sensor itself (hwmon-path-abs, input-filename) comes from host.jsonc.
+            // The sensor itself comes from local.jsonc, e.g. for k10temp by its fixed
+            // PCI path (hwmonN numbers change between boots):
+            //   "temperature": {
+            //       "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+            //       "input-filename": "temp2_input"
+            //   }
+            // Use temp2 (Tdie) where it exists: temp1 (Tctl) reads 27°C high on
+            // Threadripper. Raven Ridge has only temp1, which has no offset.
             "tooltip": true,
             "tooltip-format": "CPU: {temperatureC}°C / {temperatureF}°F",
             "format-icons": [
