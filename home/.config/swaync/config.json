@@ -93,7 +93,7 @@
         },
         "backlight": {
             "label": "󰃠",
-            "device": "intel_backlight",
+            "device": "amdgpu_bl1",
             "subsystem": "backlight",
             "min": 5
         },

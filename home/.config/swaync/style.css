@@ -612,7 +612,7 @@ blankwindow {
 
 .widget-buttons-grid flowboxchild>button label {
   font-size: 1.4rem;
-  color: rgba(255, 255, 255, 0.80)
+  color: rgba(255, 255, 255, 0.80);
 }
 
 /* --- FIX: Targeted Padding for Wi-Fi and Hyprsunset Icons --- */
