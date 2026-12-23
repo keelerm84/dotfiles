@@ -39,7 +39,7 @@
         "cpu": {
             "format": "{usage}% ",
             "tooltip": true,
-            "tooltip-format": "CPU Usage: {usage}%\nCores: {cores}"
+            "tooltip-format": "CPU Usage: {usage}%\nLoad: {load1} {load5} {load15}"
         },
         "memory": {
             "format": "{}% 󰍛",
