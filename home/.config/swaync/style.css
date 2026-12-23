@@ -1,16 +1,16 @@
 :root {
-  --cc-bg: rgba(34, 36, 54, 0.95);
-  --noti-border-color: rgba(150, 172, 200, 0.2);
-  --noti-bg: 34, 36, 54;
+  --cc-bg: rgba(30, 30, 46, 0.95);
+  --noti-border-color: rgba(108, 112, 134, 0.2);
+  --noti-bg: 30, 30, 46;
   --noti-bg-alpha: 0.98;
-  --noti-bg-darker: rgba(22, 19, 32, 0.98);
+  --noti-bg-darker: rgba(17, 17, 27, 0.98);
   --noti-bg-hover: rgba(69, 71, 90, 0.95);
-  --noti-bg-focus: rgba(85, 87, 110, 0.85);
+  --noti-bg-focus: rgba(88, 91, 112, 0.85);
   --noti-close-bg: rgba(166, 173, 200, 0.2);
-  --noti-close-bg-hover: rgba(150, 182, 251, 0.4);
+  --noti-close-bg-hover: rgba(137, 180, 250, 0.4);
   --text-color: #a6adc8;
   --text-color-disabled: rgba(166, 173, 200, 0.5);
-  --bg-selected: #96CDFB;
+  --bg-selected: #89b4fa;
   --notification-icon-size: 64px;
   --notification-app-icon-size: calc(var(--notification-icon-size) / 3);
   --notification-group-icon-size: 32px;
@@ -29,19 +29,19 @@
 }
 
 /* Fallback for older CSS themes */
-@define-color cc-bg rgba(34, 36, 54, 0.95);
-@define-color noti-border-color rgba(150, 172, 200, 0.2);
-@define-color noti-bg rgba(34, 36, 54, 0.98);
-@define-color noti-bg-opaque rgb(34, 36, 54);
-@define-color noti-bg-darker rgba(22, 19, 32, 0.98);
+@define-color cc-bg rgba(30, 30, 46, 0.95);
+@define-color noti-border-color rgba(108, 112, 134, 0.2);
+@define-color noti-bg rgba(30, 30, 46, 0.98);
+@define-color noti-bg-opaque rgb(30, 30, 46);
+@define-color noti-bg-darker rgba(17, 17, 27, 0.98);
 @define-color noti-bg-hover rgba(69, 71, 90, 0.95);
 @define-color noti-bg-hover-opaque rgb(69, 71, 90);
-@define-color noti-bg-focus rgba(85, 87, 110, 0.85);
+@define-color noti-bg-focus rgba(88, 91, 112, 0.85);
 @define-color noti-close-bg rgba(166, 173, 200, 0.2);
-@define-color noti-close-bg-hover rgba(150, 182, 251, 0.4);
+@define-color noti-close-bg-hover rgba(137, 180, 250, 0.4);
 @define-color text-color #a6adc8;
 @define-color text-color-disabled rgba(166, 173, 200, 0.5);
-@define-color bg-selected #96CDFB;
+@define-color bg-selected #89b4fa;
 
 notificationwindow,
 blankwindow,
@@ -606,8 +606,8 @@ blankwindow {
 }
 
 .widget-buttons-grid flowboxchild>button.toggle:checked {
-  background: rgba(150, 205, 251, 0.6);
-  border: 2px solid rgba(150, 205, 251, 0.8);
+  background: rgba(137, 180, 250, 0.6);
+  border: 2px solid rgba(137, 180, 250, 0.8);
 }
 
 .widget-buttons-grid flowboxchild>button label {
