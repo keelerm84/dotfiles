@@ -11,6 +11,10 @@ floating_modifier $mod
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
+# Catppuccin Mocha cursors for sway itself and the apps it starts (it also
+# exports XCURSOR_THEME/XCURSOR_SIZE); GTK apps get them from gsettings below.
+seat seat0 xcursor_theme catppuccin-mocha-dark-cursors 24
+
 # Font rendering for GTK/pgtk apps (Emacs reads these): subpixel
 # antialiasing, slight hinting, RGB panel order.
 exec_always {
@@ -23,6 +27,8 @@ exec_always {
     gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11'
     # Papirus-Dark icons (GTK apps, Files, notifications; rofi via config.rasi).
     gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface cursor-theme 'catppuccin-mocha-dark-cursors'
+    gsettings set org.gnome.desktop.interface cursor-size 24
 }
 
 # Subpixel order for native Wayland clients.
