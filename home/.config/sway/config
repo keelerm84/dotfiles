@@ -204,15 +204,16 @@ bindsym $mod+Shift+Print exec grim -g "$(slurp)" "/home/keelerm/Pictures/screens
 # Screenshot menu: region, window or whole screen, to clipboard, file or swappy.
 bindsym Print exec ~/.config/rofi/scripts/screenshot.sh
 
-# Media keys: volume and microphone through pactl (PulseAudio or
-# pipewire-pulse), screen brightness through brightnessctl. --locked keeps
-# them working on the lock screen; keys a keyboard lacks are simply unused.
-bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym --locked XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
-bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+# Media keys through swayosd, which changes volume, microphone and brightness
+# and shows a popup with the new level. --locked keeps them working on the
+# lock screen; keys a keyboard lacks are simply unused.
+exec swayosd-server
+bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym --locked XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
 
 # Lock screen manually
 bindsym $mod+Ctrl+l exec swaylock -f

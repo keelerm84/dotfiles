@@ -1,0 +1,53 @@
+/* Catppuccin Mocha, matching swaync and the rofi menus. Same structure as
+   swayosd's own /etc/xdg/swayosd/style.css, with fixed colours. */
+window#osd {
+    border-radius: 999px;
+    border: 2px solid #45475a;
+    background: rgba(17, 17, 27, 0.94);
+}
+
+window#osd #container {
+    margin: 14px 20px;
+}
+
+window#osd image,
+window#osd label {
+    color: #cdd6f4;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+    opacity: 0.5;
+}
+
+window#osd progressbar,
+window#osd segmentedprogress {
+    min-height: 8px;
+    border-radius: 999px;
+    background: transparent;
+    border: none;
+}
+
+window#osd trough,
+window#osd segment {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: #313244;
+}
+
+window#osd progress,
+window#osd segment.active {
+    min-height: inherit;
+    border-radius: inherit;
+    border: none;
+    background: #89b4fa;
+}
+
+window#osd segment {
+    margin-left: 8px;
+}
+
+window#osd segment:first-child {
+    margin-left: 0;
+}
