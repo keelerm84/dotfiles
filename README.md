@@ -26,3 +26,7 @@ A fantastic [terminal multiplexer](http://tmux.sourceforge.net/). I was an avid 
 [bash](http://www.gnu.org/software/bash/) is fantastic. There is no denying it. But I must say, I have come to love [zsh](http://www.zsh.org/). It's quite amazing.
 
 **NOTE** My zsh configuration lives in a separate [repository](https://github.com/keelerm84/zsh.dotfiles) as a reusable framework. This repo contains my specific customizations.
+
+### Claude Code ###
+
+`~/.claude/settings.json` isn't tracked because Claude Code rewrites it. After `homeshick link`, run `~/.claude/hooks/install.sh` once per machine to register the SessionStart hook that loads `MEMORY.md` into each session.
