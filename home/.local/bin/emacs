@@ -1,0 +1,13 @@
+#!/bin/sh
+# Open a frame on the Emacs daemon if there is one, else a standalone Emacs.
+# Any option (-Q, --batch, -nw, --daemon, ...) means the real Emacs.
+for arg; do
+    case $arg in -*) exec /usr/bin/emacs "$@" ;; esac
+done
+
+# A daemon that is still starting has no socket yet: wait for it.
+if [ "$(systemctl --user is-active emacs 2>/dev/null)" = activating ]; then
+    timeout 30 systemctl --user start emacs
+fi
+
+exec emacsclient --create-frame --alternate-editor=/usr/bin/emacs "$@"
